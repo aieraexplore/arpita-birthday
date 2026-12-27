@@ -1,0 +1,113 @@
+/* ==================== SELF-HOSTED CURATED TYPOGRAPHY (ZERO SYSTEM FONT FALLBACK) ==================== */
+
+/* 1. Playfair Display — Royal Display Serif (Hero Name, Chapter Titles, Spotlight Captions) */
+@font-face {
+  font-family: 'Playfair Display';
+  font-style: normal;
+  font-weight: 600;
+  font-display: block;
+  src: url('../fonts/playfair-600.woff2') format('woff2');
+}
+@font-face {
+  font-family: 'Playfair Display';
+  font-style: normal;
+  font-weight: 700;
+  font-display: block;
+  src: url('../fonts/playfair-700.woff2') format('woff2');
+}
+@font-face {
+  font-family: 'Playfair Display';
+  font-style: italic;
+  font-weight: 600;
+  font-display: block;
+  src: url('../fonts/playfair-600i.woff2') format('woff2');
+}
+
+/* 2. Great Vibes — Sweeping Romantic Calligraphy (Happiest Birthday, Cake Topper, Anuj Signature) */
+@font-face {
+  font-family: 'Great Vibes';
+  font-style: normal;
+  font-weight: 400;
+  font-display: block;
+  src: url('../fonts/great-vibes-400.woff2') format('woff2');
+}
+
+/* 3. Caveat — Handwritten Marker Script (Polaroid Photo Captions & Sticker Speech Bubbles) */
+@font-face {
+  font-family: 'Caveat';
+  font-style: normal;
+  font-weight: 600;
+  font-display: block;
+  src: url('../fonts/caveat-600.woff2') format('woff2');
+}
+@font-face {
+  font-family: 'Caveat';
+  font-style: normal;
+  font-weight: 700;
+  font-display: block;
+  src: url('../fonts/caveat-700.woff2') format('woff2');
+}
+
+/* 4. Rubik Spray Paint — Authentic Textured Street-Art Spray Graffiti (Main ARPITA! Tag) */
+@font-face {
+  font-family: 'Rubik Spray Paint';
+  font-style: normal;
+  font-weight: 400;
+  font-display: block;
+  src: url('../fonts/rubik-spray-400.woff2') format('woff2');
+}
+
+/* 5. Permanent Marker — Sharp Street-Art Sub-Tags (HAPPY BIRTHDAY, 21 DEC, ANUJ ♥ ARPITA) */
+@font-face {
+  font-family: 'Permanent Marker';
+  font-style: normal;
+  font-weight: 400;
+  font-display: block;
+  src: url('../fonts/permanent-marker-400.woff2') format('woff2');
+}
+
+/* 6. Lora — Warm Literary Stationery Serif (Chapter 6 Sealed Wish Letter) */
+@font-face {
+  font-family: 'Lora';
+  font-style: normal;
+  font-weight: 400;
+  font-display: block;
+  src: url('../fonts/lora-400.woff2') format('woff2');
+}
+@font-face {
+  font-family: 'Lora';
+  font-style: normal;
+  font-weight: 500;
+  font-display: block;
+  src: url('../fonts/lora-500.woff2') format('woff2');
+}
+@font-face {
+  font-family: 'Lora';
+  font-style: italic;
+  font-weight: 600;
+  font-display: block;
+  src: url('../fonts/lora-600i.woff2') format('woff2');
+}
+
+/* 7. Quicksand — Soft Warm Modern Rounded UI Sans (Buttons, Badges, Wishes, Angry Bird UI) */
+@font-face {
+  font-family: 'Quicksand';
+  font-style: normal;
+  font-weight: 500;
+  font-display: block;
+  src: url('../fonts/quicksand-500.woff2') format('woff2');
+}
+@font-face {
+  font-family: 'Quicksand';
+  font-style: normal;
+  font-weight: 600;
+  font-display: block;
+  src: url('../fonts/quicksand-600.woff2') format('woff2');
+}
+@font-face {
+  font-family: 'Quicksand';
+  font-style: normal;
+  font-weight: 700;
+  font-display: block;
+  src: url('../fonts/quicksand-700.woff2') format('woff2');
+}

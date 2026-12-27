@@ -1,0 +1,740 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Happy Birthday Arpita 💕 • 21 December</title>
+  <meta name="description" content="A Midnight Rose & Candlelight Birthday Surprise crafted with endless love for Arpita from Anuj." />
+  <link rel="stylesheet" href="css/fonts.css" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body class="curtain-locked">
+  <!-- Ambient Starlit Sky & Floating Lanterns Canvas -->
+  <canvas id="sky-canvas" aria-hidden="true"></canvas>
+  <!-- Global Fireworks & Confetti Overlay Canvas -->
+  <canvas id="fx-canvas" aria-hidden="true"></canvas>
+
+  <!-- ==================== ACT 0: GRAND GIFT ENTRANCE CURTAIN ==================== -->
+  <div id="entrance-curtain" class="entrance-curtain" role="dialog" aria-modal="true" aria-label="Birthday Gift Entrance">
+    <div class="curtain-glow" aria-hidden="true"></div>
+    <div class="curtain-card">
+      <div class="curtain-date-pill">✨ 21 DECEMBER • FOR MY LOVE ✨</div>
+      <div class="curtain-sticker" data-sticker="hug"></div>
+      <h1 class="curtain-title">A Midnight Surprise<br /><span>for Arpita 💕</span></h1>
+      <p class="curtain-subtitle">Turn your sound on, tap the gift box, and unwrap 7 hidden memories &amp; wishes from <strong>Anuj</strong>.</p>
+
+      <button id="open-gift-btn" class="gift-trigger" type="button" aria-label="Open Birthday Gift">
+        <span class="gift-box-3d" aria-hidden="true">
+          <span class="gift-lid">
+            <span class="gift-bow-l"></span>
+            <span class="gift-bow-r"></span>
+            <span class="gift-knot"></span>
+          </span>
+          <span class="gift-base">
+            <span class="gift-ribbon-v"></span>
+            <span class="gift-ribbon-h"></span>
+          </span>
+        </span>
+        <span class="gift-btn-label">Tap to Open Your Gift ✨</span>
+      </button>
+    </div>
+  </div>
+
+  <!-- ==================== FLOATING TOP BAR (MUSIC + UNLOCK PROGRESS) ==================== -->
+  <header class="floating-topbar" id="floating-topbar">
+    <div class="topbar-brand">
+      <span class="brand-heart">💕</span>
+      <span class="brand-text">Arpita's Day • 21 Dec</span>
+    </div>
+
+    <div class="topbar-controls">
+      <button id="memories-pill" class="pill-btn memories-pill" type="button" title="Jump to Memory Gallery">
+        <span>📸</span>
+        <span id="memories-count">0 / 7</span>
+        <span class="hide-xs">Unlocked</span>
+      </button>
+
+      <div class="audio-pill" role="group" aria-label="Music controls">
+        <button id="music-mode-btn" class="pill-btn" type="button" title="Switch Birthday Music">
+          <span id="music-mode-icon">🎵</span>
+          <span id="music-mode-label" class="hide-xs">Music Box</span>
+        </button>
+        <button id="mute-btn" class="pill-btn icon-only" type="button" title="Mute / Unmute Sound" aria-label="Toggle Sound">
+          🔊
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- ==================== CHAPTER PROGRESS STEPPER (UNLOCKED ONE BY ONE) ==================== -->
+  <nav class="chapter-nav" id="chapter-nav" aria-label="Birthday Chapters">
+    <button type="button" class="chapter-dot active unlocked" data-chapter="0" data-label="1. Welcome 💕" aria-label="Chapter 1: Welcome"></button>
+    <button type="button" class="chapter-dot locked" data-chapter="1" data-label="2. Graffiti Wall 🎨" aria-label="Chapter 2: Graffiti Wall"></button>
+    <button type="button" class="chapter-dot locked" data-chapter="2" data-label="3. 6 Balloons 🎈" aria-label="Chapter 3: Pop Balloons"></button>
+    <button type="button" class="chapter-dot locked" data-chapter="3" data-label="4. Angry Bird 😤❤️" aria-label="Chapter 4: Angry Bird & Sab Kuch"></button>
+    <button type="button" class="chapter-dot locked" data-chapter="4" data-label="5. Cake & Crown 🎂" aria-label="Chapter 5: Birthday Cake"></button>
+    <button type="button" class="chapter-dot locked" data-chapter="5" data-label="6. Wish Letter 💌" aria-label="Chapter 6: Birthday Letter"></button>
+    <button type="button" class="chapter-dot locked" data-chapter="6" data-label="7. Forever Finale 🎆" aria-label="Chapter 7: Grand Finale"></button>
+  </nav>
+
+  <!-- Soft Floating Toast for Locked/Unlock Feedback -->
+  <div id="stage-toast" class="stage-toast" role="status" aria-live="polite"></div>
+
+  <main id="main-experience" class="stage-mode">
+    <!-- ==================== SECTION 1: HERO & PHOTO #1 ==================== -->
+    <section id="sec-hero" class="section hero-section stage-section is-active" data-chapter-idx="0">
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <div class="blessing-crest">
+            <span>🔱</span>
+            <span>May Bholenath &amp; Bajrangbali Bless You Always</span>
+            <span>🕉️</span>
+          </div>
+
+          <div class="date-badge">21 • DECEMBER • BIRTHDAY QUEEN</div>
+
+          <h1 class="hero-heading">
+            <span class="script-accent">Happiest Birthday</span>
+            <span class="name-shimmer">Arpita</span>
+          </h1>
+
+          <div class="nickname-carousel" aria-live="polite">
+            <span class="nick-prefix">My dearest</span>
+            <span id="rotating-nickname" class="nick-pill">Gullu 😘</span>
+          </div>
+
+          <p class="hero-lead">
+            Aaj ka din sirf tumhara hai, <strong>Meri Sona</strong>. Each surprise reveals the next one — tap <strong>Secret Memory #1</strong> right here to begin your birthday journey from <strong>Anuj</strong>!
+          </p>
+
+          <div class="hero-actions">
+            <button id="hero-reveal-btn" class="btn-primary" type="button">Reveal Secret Memory #1 💌</button>
+            <button id="hero-confetti-btn" class="btn-ghost" type="button">Shower Sparkles 🎉</button>
+          </div>
+        </div>
+
+        <div class="hero-stage">
+          <div class="hero-sticker-float" data-sticker="hug"></div>
+
+          <!-- PHOTO #1 UNLOCKABLE POLAROID -->
+          <div class="unlock-polaroid tilt-left" data-photo-unlock="1" tabindex="0" role="button" aria-label="Tap to unlock Memory 1">
+            <div class="polaroid-veil">
+              <div class="veil-sparkle">💌</div>
+              <div class="veil-title">Secret Memory #1</div>
+              <div class="veil-sub">Tap to Snap &amp; Reveal ✨</div>
+            </div>
+            <div class="polaroid-frame">
+              <div class="polaroid-img-wrap" style="aspect-ratio: 3/4;">
+                <img src="photos/01-monday-us.jpg" alt="Anuj and Arpita together on Monday" style="object-position: 50% 24%;" loading="eager" />
+              </div>
+              <div class="polaroid-caption">Best moments are always the ones right beside you, Gullu 💕</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="chapter-footer-nav">
+        <div class="next-lock-hint" data-lock-hint="0">✨ Tap <strong>Secret Memory #1</strong> above to unlock Chapter 2!</div>
+        <button class="btn-gold next-chapter-btn" data-go-next="1" type="button" hidden>
+          Next Surprise: Birthday Graffiti Wall 🎨 →
+        </button>
+      </div>
+    </section>
+
+    <!-- ==================== SECTION 2: INTERACTIVE BIRTHDAY GRAFFITI WALL & PHOTO #2 ==================== -->
+    <section id="sec-graffiti" class="section graffiti-section stage-section" data-chapter-idx="1">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-eyebrow">CHAPTER 02 • STREET ART ROMANCE</span>
+          <h2 class="section-title">Painted Across the <span>Midnight Wall</span> 🎨</h2>
+          <p class="section-desc">
+            Neon street-art graffiti dedicated to the birthday girl — grab a spray can below and paint your own glowing hearts, stars, or doodles right onto the wall!
+          </p>
+        </div>
+
+        <div class="graffiti-layout">
+          <div class="graffiti-wall-card">
+            <div class="brick-wall-bg" aria-hidden="true"></div>
+            <div class="wall-spotlight wall-spot-1" aria-hidden="true"></div>
+            <div class="wall-spotlight wall-spot-2" aria-hidden="true"></div>
+
+            <!-- Custom Hand-Crafted SVG Street-Art Birthday Graffiti -->
+            <svg id="graffiti-svg-art" class="graffiti-svg animate-spray" viewBox="0 0 840 430" role="img" aria-label="Birthday Graffiti Art for Arpita">
+              <defs>
+                <linearGradient id="graf-pink" x1="0%" y1="0%" x2="100%" y2="100%">
+                  <stop offset="0%" stop-color="#ff85b3" />
+                  <stop offset="50%" stop-color="#ff3d77" />
+                  <stop offset="100%" stop-color="#ff9a5a" />
+                </linearGradient>
+                <linearGradient id="graf-gold" x1="0%" y1="0%" x2="100%" y2="0%">
+                  <stop offset="0%" stop-color="#fff0a6" />
+                  <stop offset="50%" stop-color="#ffd25a" />
+                  <stop offset="100%" stop-color="#ff9c47" />
+                </linearGradient>
+                <linearGradient id="graf-lav" x1="0%" y1="0%" x2="100%" y2="100%">
+                  <stop offset="0%" stop-color="#e3b8ff" />
+                  <stop offset="100%" stop-color="#ff6bb5" />
+                </linearGradient>
+                <filter id="neon-glow" x="-20%" y="-20%" width="140%" height="140%">
+                  <feGaussianBlur stdDeviation="6" result="blur" />
+                  <feMerge>
+                    <feMergeNode in="blur" />
+                    <feMergeNode in="SourceGraphic" />
+                  </feMerge>
+                </filter>
+              </defs>
+
+              <!-- Spray Paint Splatter Backdrop Halos -->
+              <g opacity="0.32" filter="url(#neon-glow)">
+                <ellipse cx="420" cy="215" rx="330" ry="130" fill="#ff2e73" opacity="0.38" />
+                <ellipse cx="220" cy="145" rx="145" ry="70" fill="#ffd25a" opacity="0.28" />
+                <ellipse cx="620" cy="275" rx="170" ry="85" fill="#b96bff" opacity="0.34" />
+              </g>
+
+              <!-- Spray Paint Dots & Drips -->
+              <g class="graf-splatter" fill="#ff6b9d" opacity="0.8">
+                <circle cx="96" cy="94" r="6" /><circle cx="118" cy="78" r="3.5" /><circle cx="82" cy="112" r="2.8" />
+                <circle cx="734" cy="98" r="7" /><circle cx="755" cy="118" r="4" /><circle cx="715" cy="80" r="3" />
+                <circle cx="130" cy="340" r="5.5" /><circle cx="710" cy="336" r="6" />
+                <!-- Drips -->
+                <path d="M 192 266 L 192 316 C 192 324 202 324 202 316 L 202 266 Z" fill="#ff4d88" />
+                <path d="M 432 272 L 432 336 C 432 344 442 344 442 336 L 442 272 Z" fill="#ffd25a" />
+                <path d="M 610 264 L 610 308 C 610 315 619 315 619 308 L 619 264 Z" fill="#d38cff" />
+              </g>
+
+              <!-- Tilted Golden Queen Crown over ARPITA -->
+              <g class="graf-crown" transform="translate(152, 42) rotate(-14)" filter="url(#neon-glow)">
+                <path d="M 8 56 L 0 12 L 28 32 L 48 0 L 68 32 L 96 12 L 88 56 Z"
+                  fill="url(#graf-gold)" stroke="#230816" stroke-width="6" stroke-linejoin="round" />
+                <circle cx="0" cy="10" r="6" fill="#fff4c4" />
+                <circle cx="48" cy="-2" r="7" fill="#ff6b9d" />
+                <circle cx="96" cy="10" r="6" fill="#fff4c4" />
+              </g>
+
+              <!-- Top Tag: HAPPY BIRTHDAY -->
+              <text x="435" y="138" text-anchor="middle" class="graf-text-top" filter="url(#neon-glow)">
+                HAPPY BIRTHDAY
+              </text>
+
+              <!-- Main Wildstyle Hero Name: ARPITA! -->
+              <g transform="rotate(-3 420 238)">
+                <text x="424" y="268" text-anchor="middle" class="graf-text-shadow">ARPITA!</text>
+                <text x="420" y="260" text-anchor="middle" class="graf-text-main" fill="url(#graf-pink)" filter="url(#neon-glow)">ARPITA!</text>
+              </g>
+
+              <!-- Bottom Spray Tags: 21 DEC • ANUJ ♥ ARPITA • MERI SONA -->
+              <g filter="url(#neon-glow)">
+                <rect x="64" y="316" width="136" height="44" rx="22" fill="rgba(255,210,90,0.15)" stroke="#ffd25a" stroke-width="3" />
+                <text x="132" y="346" text-anchor="middle" class="graf-tag-gold">21 • DEC</text>
+
+                <text x="392" y="350" text-anchor="middle" class="graf-tag-love" fill="url(#graf-lav)">ANUJ ♥ ARPITA</text>
+
+                <rect x="578" y="316" width="204" height="44" rx="22" fill="rgba(255,92,147,0.16)" stroke="#ff6b9d" stroke-width="3" />
+                <text x="680" y="345" text-anchor="middle" class="graf-tag-pink">MERI SONA ✨</text>
+              </g>
+
+              <!-- Graffiti Accent Stars & Arrows -->
+              <g stroke="#ffe799" stroke-width="4" stroke-linecap="round" fill="none" filter="url(#neon-glow)">
+                <path d="M 86 220 L 122 204 M 110 198 L 124 204 L 116 218" />
+                <path d="M 754 218 L 718 202 M 730 196 L 716 202 L 724 216" />
+              </g>
+            </svg>
+
+            <!-- Live Spray-Paint Canvas Layer -->
+            <canvas id="graffiti-canvas" class="graffiti-canvas" aria-label="Interactive spray paint wall"></canvas>
+            <div class="spray-hint-badge" id="spray-hint-badge">🎨 Drag here to spray neon paint!</div>
+          </div>
+
+          <!-- Spray Can Toolbar -->
+          <div class="graffiti-toolbar">
+            <div class="toolbar-group">
+              <span class="toolbar-label">Spray Color</span>
+              <div class="swatch-row">
+                <button class="color-swatch active" data-spray-color="#ff5c93" style="--sw:#ff5c93;" aria-label="Rose Pink"></button>
+                <button class="color-swatch" data-spray-color="#ffd25a" style="--sw:#ffd25a;" aria-label="Candle Gold"></button>
+                <button class="color-swatch" data-spray-color="#ff2e55" style="--sw:#ff2e55;" aria-label="Ruby Red"></button>
+                <button class="color-swatch" data-spray-color="#d7a6ff" style="--sw:#d7a6ff;" aria-label="Moonlit Lavender"></button>
+                <button class="color-swatch" data-spray-color="#fff4ec" style="--sw:#fff4ec;" aria-label="Starlight White"></button>
+              </div>
+            </div>
+
+            <div class="toolbar-group">
+              <span class="toolbar-label">Nozzle</span>
+              <div class="mode-row">
+                <button class="tool-chip active" data-spray-mode="spray" type="button">💨 Spray</button>
+                <button class="tool-chip" data-spray-mode="heart" type="button">💖 Hearts</button>
+                <button class="tool-chip" data-spray-mode="star" type="button">✨ Stars</button>
+              </div>
+            </div>
+
+            <div class="toolbar-group">
+              <span class="toolbar-label">Wall</span>
+              <div class="mode-row">
+                <button id="graffiti-replay-btn" class="tool-chip" type="button">🎬 Replay Art</button>
+                <button id="graffiti-clear-btn" class="tool-chip" type="button">🧹 Clear</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- PHOTO #2 BEHIND THE GRAFFITI WALL + KISS STICKER -->
+          <div class="graffiti-reward-row">
+            <div class="reward-sticker" data-sticker="kiss"></div>
+
+            <div class="unlock-polaroid tilt-right" data-photo-unlock="2" tabindex="0" role="button" aria-label="Tap or spray wall to unlock Memory 2">
+              <div class="polaroid-veil">
+                <div class="veil-sparkle">🎨</div>
+                <div class="veil-title">Secret Memory #2</div>
+                <div class="veil-sub">Spray the Wall or Tap to Reveal ✨</div>
+              </div>
+              <div class="polaroid-frame">
+                <div class="polaroid-img-wrap" style="aspect-ratio: 3/4;">
+                  <img src="photos/02-arpita-portrait.jpg" alt="Cute portrait of Arpita" style="object-position: 50% 18%;" loading="lazy" />
+                </div>
+                <div class="polaroid-caption">That cute face &amp; smile that makes my whole day brighter, Aaroo ✨</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="chapter-footer-nav">
+          <button class="btn-ghost prev-chapter-btn" data-go-prev="0" type="button">← Back</button>
+          <div class="next-lock-hint" data-lock-hint="1">🎨 Spray the graffiti wall (or tap Memory #2) to unlock Chapter 3!</div>
+          <button class="btn-gold next-chapter-btn" data-go-next="2" type="button" hidden>
+            Next Surprise: Pop 6 Birthday Balloons 🎈 →
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== SECTION 3: POP THE 6 BIRTHDAY BALLOONS & PHOTO #3 ==================== -->
+    <section id="sec-balloons" class="section balloons-section stage-section" data-chapter-idx="2">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-eyebrow">CHAPTER 03 • FLOATING BLESSINGS</span>
+          <h2 class="section-title">Pop the <span>Birthday Balloons</span> 🎈</h2>
+          <p class="section-desc">
+            Every balloon carries a special birthday wish from Anuj. Tap to pop them — pop at least <strong>3 balloons</strong> to unlock Secret Memory #3!
+          </p>
+        </div>
+
+        <div class="balloons-top-bar">
+          <div class="balloon-progress-pill" id="balloon-progress-pill">🎈 Popped: <strong>0 / 6</strong></div>
+          <button id="reinflate-balloons-btn" class="tool-chip" type="button" hidden>🔄 Refill Balloons</button>
+        </div>
+
+        <div class="balloons-arena" id="balloons-arena">
+          <!-- Balloons injected dynamically from BIRTHDAY_CONFIG -->
+        </div>
+
+        <div class="revealed-wishes-grid" id="revealed-wishes-grid" aria-live="polite"></div>
+
+        <!-- PHOTO #3 TREASURE + BALLOON STICKER -->
+        <div class="balloon-reward-row">
+          <div class="unlock-polaroid tilt-left" data-photo-unlock="3" tabindex="0" role="button" aria-label="Unlock Memory 3">
+            <div class="polaroid-veil">
+              <div class="veil-sparkle">🎈</div>
+              <div class="veil-title">Secret Memory #3</div>
+              <div class="veil-sub" id="photo3-veil-sub">Pop 3 Balloons (or Tap Here) ✨</div>
+            </div>
+            <div class="polaroid-frame">
+              <div class="polaroid-img-wrap" style="aspect-ratio: 3/4;">
+                <img src="photos/03-bw-heartcrown.jpg" alt="Black and white photo of Arpita and Anuj with heart crown" style="object-position: 50% 22%;" loading="lazy" />
+              </div>
+              <div class="polaroid-caption">My heart is always full of love for you, Meri Sona 💞</div>
+            </div>
+          </div>
+
+          <div class="reward-sticker" data-sticker="balloons"></div>
+        </div>
+
+        <div class="chapter-footer-nav">
+          <button class="btn-ghost prev-chapter-btn" data-go-prev="1" type="button">← Back</button>
+          <div class="next-lock-hint" data-lock-hint="2">🎈 Pop at least 3 balloons to unlock Memory #3 &amp; Chapter 4!</div>
+          <button class="btn-gold next-chapter-btn" data-go-next="3" type="button" hidden>
+            Next Surprise: Cute Angry Bird &amp; Sab Kuch 😤❤️ →
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== SECTION 4: ANGRY BIRD GUSSA METER, "SAB KUCH" & PHOTOS #4, #5 ==================== -->
+    <section id="sec-angry" class="section angry-section stage-section" data-chapter-idx="3">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-eyebrow">CHAPTER 04 • WHY YOU'RE MY SAB KUCH</span>
+          <h2 class="section-title">Melting My Cute <span>Angry Bird</span> 😤❤️</h2>
+          <p class="section-desc">
+            Smile, hugs, voice, care, and yes — that adorable Angry Bird gussa too! Tap the sweet actions below to melt the gussa meter and develop two sparkling memories!
+          </p>
+        </div>
+
+        <div class="angry-interactive-card">
+          <div class="angry-sticker-stage">
+            <div id="angry-bubu-sticker" data-sticker="angry"></div>
+          </div>
+
+          <div class="angry-meter-panel">
+            <div class="meter-header">
+              <span id="gussa-status-label" class="gussa-status">😤 Cute Angry Bird Mode!</span>
+              <span id="gussa-percent" class="gussa-percent">100% Gussa</span>
+            </div>
+            <div class="meter-track" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="100">
+              <div id="gussa-fill" class="meter-fill" style="width: 100%;"></div>
+            </div>
+            <p id="gussa-reaction-text" class="gussa-reaction">
+              Uh-oh, Gullu is doing her cutest Angry Bird pout! Try melting her gussa below 👇
+            </p>
+
+            <div class="melt-actions">
+              <button class="melt-btn" data-melt="25" data-msg="Warmest tightest hug delivered! 🤗💕" type="button">🤗 Warm Hug</button>
+              <button class="melt-btn" data-melt="25" data-msg="Sweet cheek kiss — blushing alert! 😘💞" type="button">😘 Sweet Kiss</button>
+              <button class="melt-btn" data-melt="25" data-msg="Holding your hand tight, Jaan 🤝💕" type="button">🤝 Hold Hands</button>
+              <button class="melt-btn" data-melt="25" data-msg="Maan jao na Meri Sona, Lovie Dovie ji! 🥰✨" type="button">💕 Call 'Meri Sona'</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- "SAB KUCH" LOVE CARDS -->
+        <div class="sab-kuch-grid" id="sab-kuch-grid"></div>
+
+        <!-- PHOTOS #4 & #5 DARKROOM SPARK POLAROIDS -->
+        <div class="dual-photo-showcase">
+          <div class="unlock-polaroid spark-polaroid tilt-left" data-photo-unlock="4" tabindex="0" role="button" aria-label="Tap to develop Memory 4">
+            <div class="polaroid-veil">
+              <div class="veil-sparkle">⚡</div>
+              <div class="veil-title">Darkroom Memory #4</div>
+              <div class="veil-sub">Tap to Develop &amp; Spark ✨</div>
+            </div>
+            <div class="polaroid-frame">
+              <div class="polaroid-img-wrap" style="aspect-ratio: 3/4;">
+                <img src="photos/04-bw-holding-hands.jpg" alt="Arpita and Anuj holding hands with golden sparks" style="object-position: 50% 35%;" loading="lazy" />
+              </div>
+              <div class="polaroid-caption">Holding your hand = my favourite place in the world, Jaan 🤝💕</div>
+            </div>
+          </div>
+
+          <div class="unlock-polaroid spark-polaroid tilt-right" data-photo-unlock="5" tabindex="0" role="button" aria-label="Tap to develop Memory 5">
+            <div class="polaroid-veil">
+              <div class="veil-sparkle">💗</div>
+              <div class="veil-title">Darkroom Memory #5</div>
+              <div class="veil-sub">Tap to Develop &amp; Spark ✨</div>
+            </div>
+            <div class="polaroid-frame">
+              <div class="polaroid-img-wrap" style="aspect-ratio: 3/4;">
+                <img src="photos/05-bw-close-cuddle.jpg" alt="Arpita and Anuj cheek to cheek" style="object-position: 50% 30%;" loading="lazy" />
+              </div>
+              <div class="polaroid-caption">Always close to my heart — my Sweetheart &amp; Heartbeat 💗</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="chapter-footer-nav">
+          <button class="btn-ghost prev-chapter-btn" data-go-prev="2" type="button">← Back</button>
+          <div class="next-lock-hint" data-lock-hint="3">😤 Melt the Angry Bird Gussa meter (or reveal Memories #4 &amp; #5) to unlock the Cake!</div>
+          <button class="btn-gold next-chapter-btn" data-go-next="4" type="button" hidden>
+            Next Surprise: Birthday Cake &amp; Candles 🎂🕯️ →
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== SECTION 5: INTERACTIVE ROYAL CAKE, BLOWABLE CANDLES & SPOTLIGHT PHOTO #6 ==================== -->
+    <section id="sec-cake" class="section cake-section stage-section" data-chapter-idx="4">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-eyebrow">CHAPTER 05 • MAKE A BIRTHDAY WISH</span>
+          <h2 class="section-title">Blow Your <span>Candles, Queen</span> 🎂🕯️</h2>
+          <p class="section-desc">
+            Close your eyes, make a beautiful wish, and tap each flickering candle (or blow into your mic!) to celebrate &amp; unlock the <strong>Royal Birthday Spotlight</strong>!
+          </p>
+        </div>
+
+        <div class="cake-celebration-stage">
+          <div class="cake-glow-backdrop" id="cake-glow-backdrop" aria-hidden="true"></div>
+          <div class="cake-sticker-side" data-sticker="cake"></div>
+
+          <div class="cake-center-column">
+            <div class="wish-banner" id="cake-wish-banner">
+              🕯️ Tap each glowing candle to blow it out! (<span id="candles-left">5</span> left)
+            </div>
+
+            <!-- Interactive Layered Birthday Cake -->
+            <div class="birthday-cake-wrapper" id="birthday-cake-wrapper">
+              <div class="candles-row" id="candles-row">
+                <!-- 5 Interactive Candles -->
+                <button class="candle-item lit" data-candle="0" type="button" aria-label="Blow Candle 1">
+                  <span class="candle-smoke"></span>
+                  <span class="candle-flame"><span class="flame-inner"></span></span>
+                  <span class="candle-wick"></span>
+                  <span class="candle-body stripe-pink"></span>
+                </button>
+                <button class="candle-item lit" data-candle="1" type="button" aria-label="Blow Candle 2">
+                  <span class="candle-smoke"></span>
+                  <span class="candle-flame"><span class="flame-inner"></span></span>
+                  <span class="candle-wick"></span>
+                  <span class="candle-body stripe-gold"></span>
+                </button>
+                <button class="candle-item lit" data-candle="2" type="button" aria-label="Blow Candle 3">
+                  <span class="candle-smoke"></span>
+                  <span class="candle-flame"><span class="flame-inner"></span></span>
+                  <span class="candle-wick"></span>
+                  <span class="candle-body stripe-ruby"></span>
+                </button>
+                <button class="candle-item lit" data-candle="3" type="button" aria-label="Blow Candle 4">
+                  <span class="candle-smoke"></span>
+                  <span class="candle-flame"><span class="flame-inner"></span></span>
+                  <span class="candle-wick"></span>
+                  <span class="candle-body stripe-gold"></span>
+                </button>
+                <button class="candle-item lit" data-candle="4" type="button" aria-label="Blow Candle 5">
+                  <span class="candle-smoke"></span>
+                  <span class="candle-flame"><span class="flame-inner"></span></span>
+                  <span class="candle-wick"></span>
+                  <span class="candle-body stripe-pink"></span>
+                </button>
+              </div>
+
+              <!-- Gold Cake Topper -->
+              <div class="cake-topper">Happy Birthday Arpita</div>
+
+              <!-- 3-Tier Velvet Rose & Gold SVG Cake -->
+              <svg class="royal-cake-svg" viewBox="0 0 420 265" role="img" aria-label="Three tier rose and gold birthday cake">
+                <defs>
+                  <linearGradient id="cake-tier-top" x1="0%" y1="0%" x2="100%" y2="0%">
+                    <stop offset="0%" stop-color="#ffb8d0" />
+                    <stop offset="50%" stop-color="#ffdce8" />
+                    <stop offset="100%" stop-color="#f29cb9" />
+                  </linearGradient>
+                  <linearGradient id="cake-tier-mid" x1="0%" y1="0%" x2="100%" y2="0%">
+                    <stop offset="0%" stop-color="#ff8ab3" />
+                    <stop offset="50%" stop-color="#ffb8d0" />
+                    <stop offset="100%" stop-color="#e36493" />
+                  </linearGradient>
+                  <linearGradient id="cake-tier-bot" x1="0%" y1="0%" x2="100%" y2="0%">
+                    <stop offset="0%" stop-color="#c93b6b" />
+                    <stop offset="50%" stop-color="#ec5d8e" />
+                    <stop offset="100%" stop-color="#a1234e" />
+                  </linearGradient>
+                  <linearGradient id="cake-gold" x1="0%" y1="0%" x2="100%" y2="0%">
+                    <stop offset="0%" stop-color="#ffe799" />
+                    <stop offset="50%" stop-color="#ffd25a" />
+                    <stop offset="100%" stop-color="#d48c24" />
+                  </linearGradient>
+                </defs>
+
+                <!-- Cake Stand -->
+                <ellipse cx="210" cy="244" rx="180" ry="18" fill="url(#cake-gold)" opacity="0.92" />
+                <ellipse cx="210" cy="239" rx="174" ry="15" fill="#fff5e0" />
+
+                <!-- Bottom Tier -->
+                <rect x="64" y="156" width="292" height="82" rx="16" fill="url(#cake-tier-bot)" />
+                <path d="M 64 170 C 64 156, 356 156, 356 170 C 344 188, 326 184, 314 170 C 302 192, 280 192, 268 172 C 254 196, 230 196, 218 172 C 204 194, 180 194, 166 172 C 152 192, 130 192, 118 172 C 102 188, 80 188, 64 170 Z"
+                  fill="#fff4f8" opacity="0.94" />
+                <!-- Gold Pearl Dots Bottom -->
+                <g fill="url(#cake-gold)">
+                  <circle cx="88" cy="234" r="5" /><circle cx="112" cy="234" r="5" /><circle cx="136" cy="234" r="5" />
+                  <circle cx="160" cy="234" r="5" /><circle cx="184" cy="234" r="5" /><circle cx="210" cy="234" r="5" />
+                  <circle cx="236" cy="234" r="5" /><circle cx="260" cy="234" r="5" /><circle cx="284" cy="234" r="5" />
+                  <circle cx="308" cy="234" r="5" /><circle cx="332" cy="234" r="5" />
+                </g>
+
+                <!-- Middle Tier -->
+                <rect x="102" y="92" width="216" height="68" rx="14" fill="url(#cake-tier-mid)" />
+                <path d="M 102 104 C 102 92, 318 92, 318 104 C 304 122, 288 118, 276 105 C 262 126, 240 126, 228 106 C 214 124, 192 124, 178 106 C 164 124, 142 124, 130 106 C 118 118, 108 118, 102 104 Z"
+                  fill="#5a1834" opacity="0.82" />
+                <!-- Gold Ribbon Band -->
+                <rect x="102" y="146" width="216" height="10" rx="4" fill="url(#cake-gold)" />
+
+                <!-- Top Tier -->
+                <rect x="140" y="34" width="140" height="60" rx="12" fill="url(#cake-tier-top)" />
+                <path d="M 140 44 C 140 34, 280 34, 280 44 C 270 58, 256 56, 246 46 C 234 62, 216 62, 206 46 C 194 60, 176 60, 166 46 C 156 56, 146 56, 140 44 Z"
+                  fill="#ffffff" opacity="0.95" />
+
+                <!-- Cute Sugar Roses & Berries -->
+                <g>
+                  <circle cx="158" cy="34" r="9" fill="#ff3366" /><circle cx="158" cy="34" r="4" fill="#ff9ebb" />
+                  <circle cx="210" cy="32" r="10" fill="#ff3366" /><circle cx="210" cy="32" r="4.5" fill="#ff9ebb" />
+                  <circle cx="262" cy="34" r="9" fill="#ff3366" /><circle cx="262" cy="34" r="4" fill="#ff9ebb" />
+                  <circle cx="118" cy="92" r="8" fill="#ffd25a" /><circle cx="302" cy="92" r="8" fill="#ffd25a" />
+                </g>
+
+                <!-- Floating "21 DEC" Golden Plaque on Bottom Tier -->
+                <rect x="164" y="196" width="92" height="28" rx="14" fill="rgba(40,8,24,0.55)" stroke="url(#cake-gold)" stroke-width="2" />
+                <text x="210" y="215" text-anchor="middle" fill="#ffe799" font-family="'Quicksand', sans-serif" font-weight="700" font-size="13" letter-spacing="2">21 DEC</text>
+              </svg>
+            </div>
+
+            <!-- Cake Interactive Controls -->
+            <div class="cake-controls">
+              <button id="blow-all-btn" class="btn-primary" type="button">🌬️ Blow All Candles</button>
+              <button id="mic-blow-btn" class="btn-ghost" type="button">🎤 Blow with Mic</button>
+              <button id="cut-cake-btn" class="btn-gold" type="button" hidden>🍰 Cut the Cake &amp; Reveal Spotlight!</button>
+              <button id="relight-btn" class="tool-chip" type="button" hidden>🔥 Relight Candles</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- ROYAL SPOTLIGHT PHOTO #6 (ARPITA IN PINK SAREE — FEATURED!) -->
+        <div class="royal-spotlight-wrap" id="royal-spotlight-wrap">
+          <div class="royal-arch-card unlock-polaroid featured-card" data-photo-unlock="6" tabindex="0" role="button" aria-label="Reveal Royal Birthday Spotlight Photo">
+            <div class="polaroid-veil royal-veil">
+              <div class="veil-crown">👑</div>
+              <div class="veil-title">Royal Birthday Spotlight</div>
+              <div class="veil-sub" id="photo6-veil-sub">Blow the Candles &amp; Cut the Cake (or Tap Here) ✨</div>
+            </div>
+            <div class="royal-arch-inner">
+              <div class="royal-badge">👑 BIRTHDAY QUEEN • SPOTLIGHT 👑</div>
+              <div class="royal-photo-frame">
+                <img src="photos/06-arpita-pink-saree.jpg" alt="Arpita glowing in a gorgeous pink saree" style="object-position: 50% 14%;" loading="lazy" />
+              </div>
+              <p class="royal-caption">Always keep glowing and shining like this, my beautiful Birthday Girl! ✨🌸</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="chapter-footer-nav">
+          <button class="btn-ghost prev-chapter-btn" data-go-prev="3" type="button">← Back</button>
+          <div class="next-lock-hint" data-lock-hint="4">🎂 Blow your candles &amp; reveal the Royal Spotlight to unlock Anuj's Sealed Letter!</div>
+          <button class="btn-gold next-chapter-btn" data-go-next="5" type="button" hidden>
+            Next Surprise: Anuj's Sealed Wish Letter 💌 →
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== SECTION 6: 3D SEALED BIRTHDAY WISH LETTER FROM ANUJ ==================== -->
+    <section id="sec-letter" class="section letter-section stage-section" data-chapter-idx="5">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-eyebrow">CHAPTER 06 • STRAIGHT FROM MY HEART</span>
+          <h2 class="section-title">A Birthday Wish <span>from Anuj</span> 💌</h2>
+          <p class="section-desc">
+            Tap the glowing crimson heart wax seal to break it open and read my birthday wish for you, <strong>Meri Sona</strong>.
+          </p>
+        </div>
+
+        <div class="letter-stage">
+          <div class="letter-sticker-top" data-sticker="letter"></div>
+
+          <!-- 3D Envelope Trigger -->
+          <div id="envelope-wrapper" class="envelope-wrapper" tabindex="0" role="button" aria-label="Tap wax seal to open birthday wish letter">
+            <div class="envelope-3d">
+              <div class="env-back"></div>
+              <div class="env-letter-peek">
+                <span>For Arpita 💕</span>
+              </div>
+              <div class="env-front-left"></div>
+              <div class="env-front-right"></div>
+              <div class="env-front-bottom"></div>
+              <div class="env-flap"></div>
+              <div class="wax-seal" id="wax-seal">
+                <span class="seal-heart">♥</span>
+                <span class="seal-initials">A &amp; A</span>
+              </div>
+            </div>
+            <div class="envelope-prompt">Tap the Heart Wax Seal to Open 💌</div>
+          </div>
+
+          <!-- Unfolded Candlelight Wish Letter -->
+          <article id="birthday-letter-paper" class="letter-paper" aria-live="polite" hidden>
+            <div class="letter-ornament-top">✨ 🔱 🕉️ ✨</div>
+            <h3 id="letter-salutation" class="letter-salutation"></h3>
+            <div id="letter-body" class="letter-body"></div>
+            <div class="letter-footer">
+              <div id="letter-signoff" class="letter-signoff"></div>
+              <div id="letter-signature" class="letter-signature"></div>
+            </div>
+            <div class="letter-hug-bar">
+              <button id="send-hug-btn" class="btn-primary" type="button">🤗 Send a Tight Hug Back to Anuj 💕</button>
+              <span id="hug-counter-note" class="hug-counter-note"></span>
+            </div>
+          </article>
+        </div>
+
+        <div class="chapter-footer-nav">
+          <button class="btn-ghost prev-chapter-btn" data-go-prev="4" type="button">← Back</button>
+          <div class="next-lock-hint" data-lock-hint="5">💌 Tap the crimson heart wax seal above to read Anuj's wish &amp; unlock the Grand Finale!</div>
+          <button class="btn-gold next-chapter-btn" data-go-next="6" type="button" hidden>
+            Final Surprise: My Favourite Picture &amp; Fireworks 🎆💕 →
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== SECTION 7: GRAND FINALE — PHOTO #7 + FOREVER FIREWORKS + GALLERY ==================== -->
+    <section id="sec-finale" class="section finale-section stage-section" data-chapter-idx="6">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-eyebrow">CHAPTER 07 • THE GRAND FINALE</span>
+          <h2 class="section-title">My Favourite Picture, <span>My Forever</span> 🎆💕</h2>
+          <p class="section-desc">
+            Tap the glowing heart constellation below to unveil my favourite picture of us and light up the midnight sky!
+          </p>
+        </div>
+
+        <!-- CONSTELLATION UNLOCK FOR PHOTO #7 (BEST COUPLE PORTRAIT!) -->
+        <div class="finale-centerpiece">
+          <div class="finale-halo-card unlock-polaroid featured-card" data-photo-unlock="7" tabindex="0" role="button" aria-label="Tap to reveal my favourite picture of us">
+            <div class="polaroid-veil constellation-veil">
+              <div class="constellation-pulse">💖</div>
+              <div class="veil-title">My Favourite Picture</div>
+              <div class="veil-sub">Tap to Complete the Constellation &amp; Launch Fireworks 🎆</div>
+            </div>
+            <div class="finale-halo-inner">
+              <div class="finale-crown-tag">✨ ANUJ &amp; ARPITA • ALWAYS &amp; FOREVER ✨</div>
+              <div class="finale-photo-frame">
+                <img src="photos/07-us-best-couple.jpg" alt="Anuj and Arpita favourite couple portrait" style="object-position: 50% 18%;" loading="lazy" />
+              </div>
+              <p class="finale-blessing">
+                May Bholenath &amp; Bajrangbali always keep us together and happy forever. Happy Birthday, my love! 🔱🕉️💕
+              </p>
+            </div>
+          </div>
+
+          <div class="finale-actions">
+            <button class="btn-ghost prev-chapter-btn" data-go-prev="5" type="button">← Back to Letter</button>
+            <button id="launch-fireworks-btn" class="btn-gold" type="button">🎆 Launch Grand Heart Fireworks!</button>
+            <button id="replay-all-btn" class="btn-ghost" type="button">🎁 Replay from Start</button>
+          </div>
+        </div>
+
+        <!-- COMPLETE 7-PHOTO MEMORY GALLERY STRIP -->
+        <div class="memory-vault-section" id="memory-vault">
+          <div class="vault-header">
+            <h3>📸 Our Birthday Memory Vault (<span id="vault-count">0 / 7</span>)</h3>
+            <button id="unlock-all-btn" class="tool-chip" type="button">✨ Unlock Remaining Photos</button>
+          </div>
+          <div class="vault-grid" id="vault-grid"></div>
+        </div>
+
+        <footer class="romantic-footer">
+          <div class="footer-heart">💕</div>
+          <p>Crafted with endless love for <strong>Arpita (Gullu • Aaroo • Meri Sona)</strong> by <strong>Anuj</strong></p>
+          <p class="footer-date">21 December • Happiest Birthday, My Heartbeat ✨</p>
+        </footer>
+      </div>
+    </section>
+  </main>
+
+  <!-- ==================== FULLSCREEN PHOTO LIGHTBOX ==================== -->
+  <div id="photo-lightbox" class="photo-lightbox" role="dialog" aria-modal="true" aria-label="Memory Photo Viewer" hidden>
+    <button id="lightbox-close" class="lightbox-close" type="button" aria-label="Close">✕</button>
+    <button id="lightbox-prev" class="lightbox-nav prev" type="button" aria-label="Previous photo">‹</button>
+    <div class="lightbox-content">
+      <img id="lightbox-img" alt="" />
+      <div class="lightbox-meta">
+        <div id="lightbox-title" class="lightbox-title"></div>
+        <p id="lightbox-caption" class="lightbox-caption"></p>
+      </div>
+    </div>
+    <button id="lightbox-next" class="lightbox-nav next" type="button" aria-label="Next photo">›</button>
+  </div>
+
+  <!-- Scripts -->
+  <script src="js/config.js"></script>
+  <script src="js/audio.js"></script>
+  <script src="js/stickers.js"></script>
+  <script src="js/canvas.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
